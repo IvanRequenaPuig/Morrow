@@ -1,0 +1,223 @@
+/* ============================================================
+   Morrow · Landing Cover
+   Autor: Ivan Requena Puig
+   ============================================================ */
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #05070f;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+#site {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none !important;
+  border: 0;
+  display: block;
+}
+
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background: #05070f;
+  color: #f4efe8;
+  font-family: Geist, system-ui, sans-serif;
+  transition: opacity 1.2s cubic-bezier(.4, 0, .2, 1), visibility 0s 1.2s;
+}
+
+#cover.gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#plate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none !important;
+  opacity: 0;
+  transition: opacity .35s;
+}
+
+#plate.on {
+  opacity: 1;
+}
+
+#scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.land #scrim {
+  background:
+    radial-gradient(70% 60% at 14% 50%, rgba(5, 7, 18, .55), rgba(5, 7, 18, 0) 70%),
+    linear-gradient(90deg, rgba(5, 7, 18, .35), rgba(5, 7, 18, 0) 48%);
+}
+
+.port #scrim {
+  background: linear-gradient(0deg, rgba(5, 7, 18, .8), rgba(5, 7, 18, .45) 34%, rgba(5, 7, 18, 0) 56%);
+}
+
+#type {
+  position: absolute;
+  left: 0;
+  top: 0;
+  --u: 200px;
+  opacity: 0;
+  transition: opacity .35s;
+}
+
+.gone #type {
+  opacity: 0;
+}
+
+#type.on {
+  opacity: 1;
+}
+
+/* Eyebrow / etiqueta superior */
+.eb {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * .078);
+  font: 500 max(11px, calc(var(--u) * .0931)) / 1 "Geist Mono", ui-monospace, monospace;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 232, .74);
+}
+
+.ln {
+  position: relative;
+  flex: none;
+  width: calc(var(--u) * .314);
+  height: 1px;
+  background: rgba(244, 239, 232, .45);
+  overflow: hidden;
+}
+
+.ln::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, #ffd9bd, transparent);
+  transform: translateX(-100%);
+  animation: glint 1.8s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+@keyframes glint {
+  to { transform: translateX(250%); }
+}
+
+/* Logo / wordmark */
+.wd {
+  font-weight: 300;
+  font-size: var(--u);
+  line-height: .9;
+  letter-spacing: -.062em;
+  margin: calc(var(--u) * .147) 0 0 calc(var(--u) * -.039);
+  white-space: nowrap;
+  text-shadow: 0 .01em .196em rgba(5, 7, 15, .45);
+}
+
+/* Anillo / sol del logo */
+.o {
+  display: inline-block;
+  width: .55em;
+  height: .55em;
+  vertical-align: -.012em;
+  margin: 0 .028em 0 .036em;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff7ec, #ffe2bd 38%, #ffb877 72%, #ff8a45);
+  -webkit-mask: radial-gradient(circle, transparent 57%, #000 59.5%);
+  mask: radial-gradient(circle, transparent 57%, #000 59.5%);
+  filter:
+    drop-shadow(0 0 .049em rgba(255, 190, 130, .85))
+    drop-shadow(0 0 .167em rgba(255, 150, 80, .55));
+}
+
+/* Tagline */
+.tg {
+  margin-top: calc(var(--u) * .196);
+  font-size: max(15px, calc(var(--u) * .2304));
+  line-height: 1.14;
+  letter-spacing: -.022em;
+  text-shadow: 0 .02em .51em rgba(5, 7, 15, .6);
+}
+
+.tg b {
+  font-weight: 400;
+  color: #ffc98a;
+}
+
+/* Mensaje de estado */
+.msg {
+  margin-top: 18px;
+  font: 400 12px / 1.5 "Geist Mono", ui-monospace, monospace;
+  letter-spacing: .04em;
+  color: rgba(244, 239, 232, .72);
+  max-width: 34em;
+}
+
+.msg:empty {
+  display: none;
+}
+
+/* Botón de entrada (modo software / sin GPU) */
+.go {
+  display: block;
+  margin-top: calc(var(--u) * .2);
+  font: 500 14px / 1 Geist, system-ui, sans-serif;
+  letter-spacing: .01em;
+  color: #05070f;
+  background: #ffd9bd;
+  border: 0;
+  border-radius: 99px;
+  padding: 13px 22px;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(255, 190, 140, .35);
+}
+
+.go[hidden] {
+  display: none;
+}
+
+/* Layout vertical (portrait) */
+.port #type {
+  text-align: center;
+}
+
+.port .eb {
+  flex-direction: column;
+  gap: 14px;
+  letter-spacing: .2em;
+}
+
+.port .wd {
+  margin-left: 0;
+}
+
+.port .msg,
+.port .go {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Accesibilidad: reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .ln::after {
+    animation: none;
+    opacity: 0;
+  }
+  #cover {
+    transition-duration: .4s;
+  }
+}
